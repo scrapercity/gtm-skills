@@ -107,7 +107,8 @@ jobs:
 
   installer-macos:
     # macOS ships bash 3.2 at /bin/bash; the installer promises to run on it.
-    runs-on: macos-latest
+    # Intel, not macos-latest: GitHub ran out of Apple silicon runners on Dec 22 2026 and ended the job unstarted, twice.
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
